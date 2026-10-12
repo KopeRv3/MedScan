@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   MedScan - Sistema de diseno
+   Paleta: blanco, azul medico y gris oscuro.
+   Se define una escala completa de azul para poder distinguir acciones
+   primarias, secundarias y estados de reposo sin recurrir al color negro.
+   ========================================================================== */
+
+@theme {
+  /* Azul medico. El tono 600 es el color de marca principal. */
+  --color-brand-50: #eff8ff;
+  --color-brand-100: #d9edff;
+  --color-brand-200: #bce0ff;
+  --color-brand-300: #8ecdff;
+  --color-brand-400: #59b0ff;
+  --color-brand-500: #338ef7;
+  --color-brand-600: #1a6fd4;
+  --color-brand-700: #1758ab;
+  --color-brand-800: #184a8a;
+  --color-brand-900: #1a4072;
+  --color-brand-950: #142947;
+
+  /* Gris oscuro para texto y estructura. */
+  --color-ink-50: #f6f7f9;
+  --color-ink-100: #eceef2;
+  --color-ink-200: #d5d9e2;
+  --color-ink-300: #b0b8c8;
+  --color-ink-400: #8592a8;
+  --color-ink-500: #66748d;
+  --color-ink-600: #515d74;
+  --color-ink-700: #424b5e;
+  --color-ink-800: #394050;
+  --color-ink-900: #1f2430;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* La aplicacion es de tema claro por diseno: la vista de emergencia debe verse
+   igual para todo el mundo, sin depender de la preferencia del telefono de
+   quien la abre. Forzar el esquema evita que un navegador en modo oscuro
+   invierta los colores de las alertas de alergia. */
+:root {
+  color-scheme: light;
+  --background: #f6f7f9;
+  --foreground: #1f2430;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Anillo de foco visible y consistente para navegacion por teclado.
+   Se define globalmente porque es un requisito de accesibilidad, no un
+   detalle estetico de un componente concreto. */
+:focus-visible {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+/* En la vista de emergencia la tipografia debe ser grande y muy legible:
+   se lee de pie, con prisa y a veces con poca luz. */
+.emergency-scale {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+/* Salto de linea seguro para telefonos: permite copiar un numero sin que se
+   parta en dos lineas. */
+.tabular-phone {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+@media print {
+  /* Al imprimir una ficha o el QR, se ocultan los controles de navegacion. */
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+  }
+}

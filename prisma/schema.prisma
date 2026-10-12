@@ -1,0 +1,162 @@
+// MedScan - Modelo de datos
+//
+// Nota de portabilidad: este esquema se mantiene deliberadamente libre de `enum`
+// porque SQLite no los soporta. Los campos categoricos (grupo sanguineo, rol,
+// severidad de alergia) se almacenan como `String` y se validan con Zod en
+// `src/lib/validation.ts`. Gracias a esto, migrar a PostgreSQL en produccion
+// consiste unicamente en cambiar el `provider` y la `url` de abajo.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Administrador autorizado a crear y editar perfiles medicos.
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  /// "ADMIN" administra todos los perfiles. "OPERATOR" solo los suyos.
+  role         String   @default("OPERATOR")
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  profiles Profile[]
+
+  @@index([email])
+}
+
+/// Perfil medico de una persona. Es la entidad central del sistema.
+model Profile {
+  id String @id @default(cuid())
+
+  /// Identificador opaco incluido en la URL del QR. Aleatorio, no secuencial.
+  /// Es el unico dato que viaja dentro del codigo QR.
+  publicToken String @unique
+
+  /// Codigo legible para el operador (ej. MED-4F2A9C). Sirve para buscar en la
+  /// interfaz administrativa. NUNCA se incluye en el QR.
+  internalCode String @unique
+
+  /// Datos de identificacion
+  fullName  String
+  birthDate DateTime?
+
+  /// Informacion medica. Todos los campos son opcionales: la ausencia de un dato
+  /// se muestra como "No registrado" y jamas se rellena con un valor inventado.
+  bloodType      String?
+  emergencyNotes String?
+
+  /// Estado del perfil y de su enlace QR.
+  /// isActive=false deshabilita la consulta publica sin borrar los datos.
+  isActive       Boolean   @default(true)
+  tokenRevokedAt DateTime?
+
+  /// Propietario del perfil. Determina quien puede editarlo.
+  ownerId String
+  owner   User   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  chronicConditions ChronicCondition[]
+  medications       Medication[]
+  allergies         Allergy[]
+  emergencyContacts EmergencyContact[]
+  accessLogs        EmergencyAccessLog[]
+
+  @@index([ownerId])
+  @@index([publicToken])
+}
+
+/// Enfermedad cronica declarada por el usuario.
+model ChronicCondition {
+  id        String @id @default(cuid())
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  name  String
+  notes String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([profileId])
+}
+
+/// Medicamento actual con su dosis. La dosis es obligatoria: un medicamento sin
+/// dosis es informacion incompleta y potencialmente peligrosa en una emergencia.
+model Medication {
+  id        String @id @default(cuid())
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  name      String
+  dose      String
+  frequency String?
+  notes     String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([profileId])
+}
+
+/// Alergia. Se muestra destacada en la vista de emergencia.
+model Allergy {
+  id        String @id @default(cuid())
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  substance String
+  /// "LEVE" | "MODERADA" | "GRAVE" | "MUY_GRAVE". Validado con Zod.
+  severity  String?
+  reaction  String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([profileId])
+}
+
+/// Contacto de emergencia.
+model EmergencyContact {
+  id        String @id @default(cuid())
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  name         String
+  relationship String
+  phone        String
+  isPrimary    Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([profileId])
+}
+
+/// Registro de trazabilidad de accesos a la vista publica de emergencia.
+/// Permite detectar un enlace filtrado. No almacena datos medicos.
+model EmergencyAccessLog {
+  id        String @id @default(cuid())
+  profileId String
+  profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  /// "PERMITIDO" | "DENEGADO_INACTIVO" | "DENEGADO_REVOCADO"
+  result String
+  /// Hash de la IP y del user-agent. Se guarda hasheado para minimizar datos
+  /// personales del visitante, que no ha dado su consentimiento.
+  requesterHash String?
+
+  createdAt DateTime @default(now())
+
+  @@index([profileId])
+  @@index([createdAt])
+}
