@@ -102,7 +102,7 @@ async function main() {
     );
     check(
       "el motivo de la redireccion se comunica al usuario",
-      (await page.content()).includes("iniciar sesion"),
+      (await page.content()).includes("iniciar sesión"),
     );
 
     await page.goto(`${BASE}/admin/perfiles/nuevo`, { waitUntil: "networkidle" });
@@ -115,7 +115,7 @@ async function main() {
     check("el administrador inicia sesion correctamente", page.url().includes("/admin"));
 
     await page.goto(`${BASE}/admin/perfiles/nuevo`, { waitUntil: "networkidle" });
-    check("el formulario de creacion carga", (await page.content()).includes("Nuevo perfil medico"));
+    check("el formulario de creacion carga", (await page.content()).includes("Nuevo perfil médico"));
 
     // Comprobacion explicita de que un campo clinico NO viene prellenado.
     const bloodSelectValue = await page.locator("select").first().inputValue();
@@ -160,7 +160,7 @@ async function main() {
     await page.getByPlaceholder("+52 55 1234 5678").fill("+52 55 7777 6666");
     await page.getByLabel("Contacto principal").check();
 
-    await page.getByRole("button", { name: "Crear perfil medico" }).click();
+    await page.getByRole("button", { name: "Crear perfil médico" }).click();
     await page.waitForURL(/\/admin\/perfiles\/[a-z0-9]+\?creado=1/, { timeout: 30000 });
 
     const createdUrl = page.url();
@@ -390,7 +390,7 @@ async function main() {
     // =====================================================================
     const invalidResponse = await fetch(`${BASE}/emergencia/${"x".repeat(32)}`);
     const invalidHtml = await invalidResponse.text();
-    check("un token inexistente muestra el aviso de no disponible", invalidHtml.includes("no esta disponible"));
+    check("un token inexistente muestra el aviso de no disponible", invalidHtml.includes("no está disponible"));
 
     const disabled = await prisma.profile.findFirst({
       where: { internalCode: "MED-DEMO3" },
@@ -398,7 +398,7 @@ async function main() {
     });
     const disabledResponse = await fetch(`${BASE}/emergencia/${disabled?.publicToken}`);
     const disabledHtml = await disabledResponse.text();
-    check("un perfil deshabilitado muestra el aviso de no disponible", disabledHtml.includes("no esta disponible"));
+    check("un perfil deshabilitado muestra el aviso de no disponible", disabledHtml.includes("no está disponible"));
     check(
       "el perfil deshabilitado NO filtra ningun dato medico",
       !disabledHtml.includes("Ibuprofeno") && !disabledHtml.includes("A−"),
@@ -472,7 +472,7 @@ async function main() {
     const afterRevokeHtml = await afterRevoke.text();
     check(
       "el enlace antiguo deja de mostrar informacion",
-      afterRevokeHtml.includes("no esta disponible"),
+      afterRevokeHtml.includes("no está disponible"),
     );
     check(
       "el enlace antiguo no filtra datos medicos",

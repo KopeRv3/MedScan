@@ -41,12 +41,22 @@ yarn-error.log*
 /prisma/*.db-journal
 /prisma/dev.db*
 
+# Esquema de produccion. Es generado por scripts/schema-vercel.mjs a partir de
+# prisma/schema.prisma en cada build, asi que versionarlo solo crearia una copia
+# que se quedaria desfasada.
+/prisma/schema.vercel.prisma
+
 # Archivos temporales de las pruebas
 /scripts/.tmp/
 
 # Capturas de pantalla generadas por scripts/screenshots.ts.
 # Son regenerables y pesan varios MB, no aportan al historial.
 /scripts/capturas/
+
+# Scripts temporales de desarrollo. Se escriben con un punto delante a
+# proposito: `npm run` no los lista y no se versionan. Lo que merece quedarse
+# se guarda con nombre normal y SIN punto (ver scripts/screenshots.ts).
+/scripts/.*
 
 # Salida de depuracion
 *.log
@@ -57,3 +67,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Skills de terceros instaladas con el gestor de skills (neondatabase/agent-skills).
+# Son dependencias de herramientas, no código del proyecto, y se reinstalan con
+# el gestor. Este las expone en .agents/skills y .claude/skills; ninguna de las
+# dos copias se versiona. La configuración propia de agentes (.claude/agents y
+# .claude/workflows) sí.
+/.agents/
+/.claude/skills/
+/skills-lock.json

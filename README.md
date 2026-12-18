@@ -81,12 +81,14 @@ MedScan/
 ├── scripts/
 │   ├── test-validation.ts         Pruebas de la capa de validación
 │   ├── test-e2e.ts                Pruebas de aceptación con navegador real
-│   └── mint-session.ts            Utilidad de desarrollo: emite una cookie de sesión
+│   ├── mint-session.ts            Utilidad de desarrollo: emite una cookie de sesión
+│   └── screenshots.ts             Genera las capturas de la documentación
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx             Layout raíz, tipografía, metadatos
 │   │   ├── page.tsx               Portada pública
 │   │   ├── login/                 Acceso de administradores
+│   │   ├── registro/              Alta de cuenta (público)
 │   │   ├── admin/
 │   │   │   ├── layout.tsx         Cabecera y guard de sesión
 │   │   │   ├── page.tsx           Listado con búsqueda
@@ -97,7 +99,10 @@ MedScan/
 │   │   │       └── [id]/page.tsx      Panel: edición + QR + acciones de riesgo
 │   │   ├── emergencia/[token]/    VISTA PÚBLICA (sin login)
 │   │   └── api/perfiles/[id]/qr/  Descarga del QR en PNG y SVG
-│   ├── components/                UI reutilizable y logotipo
+│   ├── components/
+│   │   ├── ui.tsx                 Componentes de interfaz reutilizables
+│   │   ├── Logo.tsx               Logotipo
+│   │   └── Illustrations.tsx      SVG en línea de la portada (pulsera, iconos)
 │   ├── lib/
 │   │   ├── crypto.ts              scrypt, tokens, hashing de visitante
 │   │   ├── session.ts             Firma y verificación de sesión
@@ -175,7 +180,7 @@ pero **no** para producción con varios usuarios simultáneos. Ver
 medicamentos ni ningún otro dato médico. Quien fotografíe la pulsera obtiene un
 enlace, no información clínica.
 
-Los cuatro motivos de rechazo producen **exactamente la misma página**. Si se
+Los cinco motivos de rechazo producen **exactamente la misma página**. Si se
 distinguieran, cualquiera podría averiguar qué identificadores corresponden a
 personas reales probando valores al azar.
 
@@ -231,6 +236,14 @@ El `seed` crea dos cuentas con datos ficticios:
 > Estas credenciales son de desarrollo y están en el script de `seed`, que
 > **no debe ejecutarse en producción**.
 
+### Crear una cuenta
+
+Además de esas dos cuentas, cualquier persona puede crear la suya en
+<http://localhost:3000/registro>. La cuenta nueva recibe siempre el rol
+`OPERATOR`, así que solo verá y administrará los perfiles que ella misma cree.
+El rol **no** se puede elegir desde el formulario: si se aceptara, cualquiera
+podría declararse `ADMIN` y ver todos los perfiles del sistema.
+
 ### Comandos disponibles
 
 | Comando | Qué hace |
@@ -239,7 +252,9 @@ El `seed` crea dos cuentas con datos ficticios:
 | `npm run build` | Compilación de producción |
 | `npm start` | Sirve la compilación de producción |
 | `npm run lint` | Análisis estático con ESLint |
+| `npm run db:generate` | Regenera el cliente de Prisma |
 | `npm run db:push` | Sincroniza el esquema con la base de datos |
+| `npm run db:migrate` | Crea y aplica una migración |
 | `npm run db:seed` | Carga los datos ficticios de prueba |
 | `npm run db:studio` | Interfaz visual para explorar la base de datos |
 | `npm test` | Ejecuta todas las pruebas |
@@ -326,7 +341,7 @@ Cubren los doce criterios de aceptación:
 | 1 | Registrar un perfil con sus datos | PRUEBA 1 — alta completa con listas dinámicas |
 | 2 | Agregar y modificar enfermedades, medicamentos, dosis, alergias y contactos | PRUEBA 2 y 7 — edición y verificación en base de datos |
 | 3 | Identificador único y QR generado internamente | PRUEBA 3 — token de 32 caracteres, sin duplicados |
-| 4 | Descarga del QR en formato apto para impresión | PRUEBA 4 — PNG de 1023×1023 px y SVG vectorial |
+| 4 | Descarga del QR en formato apto para impresión | PRUEBA 4 — PNG de 1024×1024 px y SVG vectorial |
 | 5 | El QR abre la vista correcta | PRUEBA 5 y 6 — navegación al enlace real |
 | 6 | Funciona en móvil sin iniciar sesión | PRUEBA 5 y 6 — viewport de 390 px, contexto limpio |
 | 7 | Muestra los datos actualizados | PRUEBA 2 y 7 — tras editar, la vista pública refleja el cambio |
@@ -337,8 +352,14 @@ Cubren los doce criterios de aceptación:
 | 12 | Pruebas con datos ficticios y resultados documentados | Todo el conjunto |
 
 Además se comprueba que la vista pública no desborda horizontalmente en un
-teléfono, que no ofrece ningún camino hacia la administración y que revocar un
-enlace corta el acceso de inmediato.
+teléfono y que revocar un enlace corta el acceso de inmediato.
+
+> Matiz sobre «la página no ofrece acceso a la administración»: esa
+> comprobación se hace sobre la **vista de emergencia**, no sobre la portada.
+> La portada sí enlaza a `/login` a propósito (ver
+> [Seguridad y privacidad](#9-seguridad-y-privacidad)), así que un check en
+> verde ahí no significa que `/` esté libre de enlaces a la administración.
+> Si tocas las pruebas, comprueba cuál de las dos páginas estás evaluando.
 
 ### Utilidad de desarrollo
 
@@ -373,8 +394,41 @@ la información de emergencia. Por eso se aplican estas medidas:
 | Trazabilidad | Cada acceso se registra con un **hash** de IP y agente de usuario, nunca los valores en claro. Permite detectar un enlace filtrado. |
 | Sin indexación | `robots: noindex, nofollow` en toda la aplicación. Un token en un buscador quedaría publicado de forma permanente. |
 | Sin caché | La vista de emergencia se renderiza en cada petición. Una copia cacheada en un proxy mostraría la ficha de una persona a quien abriera después el enlace de otra. |
-| Mensajes indistinguibles | Token inexistente, revocado y deshabilitado producen la misma página. |
-| Sin rutas de fuga | La vista pública no enlaza a la administración ni revela el código interno del perfil. |
+| Mensajes indistinguibles | Los cinco motivos de rechazo producen la misma página. |
+| Sin rutas de fuga | La vista de emergencia no revela el código interno ni ofrece ninguna ruta hacia la administración. La portada sí anuncia el acceso; ver la nota siguiente. |
+
+### La portada sí anuncia el acceso de administración
+
+La portada enlaza a `/login`, y lo hace **dos veces**: un botón fijo en la
+cabecera y otro sobre el pliegue. Es una decisión explícita, no un descuido.
+
+Ocultar el enlace no aportaba seguridad real: la dirección `/admin` es
+conocida y quien la escriba a mano encuentra el proxy de todos modos. Lo
+único que conseguía era que administrar un perfil fuera difícil para su
+usuario natural, que es una persona mayor o su familia. La protección
+efectiva está en la sesión y en la autorización del servidor, no en que el
+botón no se vea.
+
+El coste asumido es que quien escanee un QR también descubre que existe un
+área de administración. Se considera aceptable porque el área no muestra
+ningún dato sin sesión.
+
+### El registro está abierto
+
+`/registro` es público: cualquiera con el enlace puede crearse una cuenta sin
+invitación ni aprobación. Se decidió así para que una familia pueda registrar su
+propio perfil sin depender de que un administrador se lo cree a mano.
+
+Lo que hace que esto sea defendible es el **rol**: toda cuenta nueva es
+`OPERATOR`, y un `OPERATOR` solo ve los perfiles que él mismo creó. El filtro se
+aplica en la consulta a la base de datos, no en la vista. Registrarse, por tanto,
+no da acceso a los datos de nadie más; lo peor que se puede hacer con una cuenta
+propia es llenar el sistema de perfiles ficticios.
+
+Contrapartida: el registro **revela si un correo ya tiene cuenta**, porque hay que
+decirlo para que la persona entienda el error. Es una tensión con el cuidado del
+login, que sí oculta si un correo existe. Se acepta porque la alternativa
+—un mensaje neutro— dejaría a quien se registra sin saber qué ha fallado.
 
 ### Protección de la administración
 
@@ -414,8 +468,18 @@ Este prototipo **no** implementa, y conviene tenerlo presente:
 - **Límite de consultas en base de datos**: es correcto en un despliegue sin
   servidor (un contador en memoria sería evadible por instancia), pero añade una
   consulta por acceso. Con mucho tráfico convendría un almacén dedicado.
-- **Sin recuperación de contraseña**: las cuentas se gestionan directamente en
-  la base de datos.
+- **Sin recuperación de contraseña**: quien la olvide no puede recuperar su
+  cuenta. Y como el registro se hizo sin verificar el correo, tampoco hay forma
+  de demostrar que la cuenta es suya. Las cuentas se gestionan directamente en la
+  base de datos.
+- **Sin límite de intentos en el acceso**: se puede probar contraseñas sin freno.
+  Es un riesgo declarado y consciente, no un descuido. Su alcance es acotado por
+  dos motivos: con el registro abierto, adivinar una contraseña es una vía más
+  trabajosa que crearse una cuenta; y como un `OPERATOR` solo ve sus propios
+  perfiles, el botín de entrar en una cuenta ajena es esa cuenta, no los datos de
+  terceros. Lo que sí protegería un límite es la cuenta de un `ADMIN`, que ve
+  todos los perfiles. Si el sistema dejara de ser un prototipo académico, este
+  sería el primer punto a resolver.
 - **Sin segundo factor** para las cuentas administrativas.
 - **Sin cifrado a nivel de campo**: los datos médicos se guardan en claro en la
   base de datos. El cifrado en reposo depende del proveedor de alojamiento.
@@ -476,17 +540,62 @@ El esquema no usa `enum`, precisamente para que este cambio sea trivial.
 
 ### Despliegue en Vercel
 
-1. Sube el repositorio a GitHub.
-2. Importa el proyecto en Vercel.
-3. Crea una base PostgreSQL (por ejemplo Neon, con plan gratuito) y copia su
-   cadena de conexión.
-4. Define las variables de entorno en el panel de Vercel.
-5. Cambia el `provider` a `postgresql` antes de desplegar.
-6. Ejecuta las migraciones contra la base de producción:
+El proyecto ya está vinculado a Vercel (`vercel link`), pero **el despliegue está
+detenido a la espera de dos pasos que requieren una cuenta**:
+
+1. **Aceptar los términos de Neon** en el navegador. El CLI no puede hacerlo por
+   ti:
+
+   <https://vercel.com/denzel-guti/~/integrations/accept-terms/neon>
+
+   Después, volver a ejecutar:
 
    ```powershell
-   npx prisma migrate deploy
+   vercel integration add neon --name medscan-db
    ```
+
+2. **Definir las variables de entorno** de producción:
+
+   ```powershell
+   vercel env add SESSION_SECRET production
+   vercel env add APP_BASE_URL production
+   ```
+
+   `APP_BASE_URL` debe ser la URL pública HTTPS que te asigne Vercel, sin barra
+   final. Los QR se generan con esa base, así que si cambia, hay que regenerarlos.
+
+3. **Crear la primera cuenta de administrador**, ya contra la base de producción:
+
+   ```powershell
+   ADMIN_PASSWORD="..." npm run admin:create -- correo@ejemplo.org "Nombre"
+   ```
+
+   Este paso es obligatorio y no tiene sustituto: `npm run db:seed` **no debe
+   ejecutarse en producción**, porque crea `admin@medscan.test` con una
+   contraseña fija que está publicada en el repositorio. Como el registro público
+   solo crea `OPERATOR`, sin este script no habría ningún administrador.
+
+4. **Preparar la base** y desplegar:
+
+   ```powershell
+   npm run db:push:prod
+   vercel --prod
+   ```
+
+#### Cómo se resuelve el doble motor de base de datos
+
+Prisma no permite poner el motor en una variable de entorno, y el cliente que
+genera está atado al motor. Por eso:
+
+- `prisma/schema.prisma` sigue siendo **la única fuente de verdad** y usa SQLite.
+- `scripts/schema-vercel.mjs` genera `prisma/schema.vercel.prisma` con
+  PostgreSQL. Si alguien cambia la línea del datasource, el script **falla en vez
+  de generar un esquema equivocado en silencio**.
+- `scripts/prisma-generate.mjs` elige uno u otro según la variable `VERCEL`, que
+  la plataforma define durante el build. No hay que acordarse de nada: `npm run
+  build` hace lo correcto en cada sitio.
+
+Esto se verificó con un `npm run build` real antes de escribir esta sección.
 
 ---
 

@@ -51,7 +51,7 @@ export function QrPanel({
     <div className="space-y-4">
       {!isActive ? (
         <Alert tone="warning" title="El enlace esta deshabilitado">
-          El codigo QR se puede descargar, pero quien lo escanee vera un aviso de
+          El código QR se puede descargar, pero quien lo escanee vera un aviso de
           que el enlace no esta disponible. Activa la consulta publica para que
           funcione.
         </Alert>
@@ -62,7 +62,7 @@ export function QrPanel({
             borde o sobre fondo de color falla en muchos lectores. */}
         <div className="shrink-0 rounded-lg border border-ink-200 bg-white p-3">
           {/* eslint-disable-next-line @next/next/no-img-element -- es una data
-              URL ya generada en el servidor; next/image no aporta nada aqui y
+              URL ya generada en el servidor; next/image no aporta nada aquí y
               anadiria una capa de optimizacion innecesaria. */}
           <img
             src={qrDataUrl}
@@ -80,8 +80,8 @@ export function QrPanel({
               {emergencyUrl}
             </p>
             <p className="mt-1.5 text-xs text-ink-500">
-              Este es el unico contenido del codigo QR. No incluye nombre,
-              enfermedades, medicamentos ni ningun otro dato medico.
+              Este es el único contenido del código QR. No incluye nombre,
+              enfermedades, medicamentos ni ningún otro dato médico.
             </p>
           </div>
 

@@ -5,14 +5,16 @@
   "description": "MedScan - Identificacion medica mediante codigos QR.",
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
+    "build": "npm run db:generate && next build",
     "start": "next start",
     "lint": "eslint",
-    "db:generate": "prisma generate",
+    "db:generate": "node scripts/prisma-generate.mjs",
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",
     "db:studio": "prisma studio",
     "db:seed": "tsx prisma/seed.ts",
+    "db:push:prod": "node scripts/schema-vercel.mjs && prisma db push --schema=prisma/schema.vercel.prisma",
+    "admin:create": "tsx scripts/create-admin.ts",
     "test:validation": "tsx scripts/test-validation.ts",
     "test:e2e": "tsx scripts/test-e2e.ts",
     "test": "npm run test:validation && npm run test:e2e"

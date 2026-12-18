@@ -35,7 +35,7 @@ import {
 import { EmergencyUnavailable } from "./EmergencyUnavailable";
 
 export const metadata: Metadata = {
-  title: "Informacion medica de emergencia",
+  title: "Información médica de emergencia",
   // La vista no debe indexarse: sus URL llevan un token que, si acabara en un
   // buscador, quedaria publicado de forma permanente y ajena al control de la
   // persona.
@@ -142,7 +142,7 @@ export default async function EmergencyPage({ params }: PageProps<"/emergencia/[
       {/* ------------------------------------------------------------------ */}
       {/* Encabezado                                                          */}
       {/* ------------------------------------------------------------------ */}
-      <header className="border-b border-ink-200 bg-white px-4 py-3">
+      <header className="border-b border-ink-200 bg-white px-4 py-2">
         <div className="mx-auto flex max-w-2xl items-center justify-between">
           <Logo size="sm" />
           <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-800 ring-1 ring-brand-200">
@@ -151,13 +151,13 @@ export default async function EmergencyPage({ params }: PageProps<"/emergencia/[
         </div>
       </header>
 
-      <main className="mx-auto max-w-2xl space-y-4 px-4 pt-5">
+      <main className="mx-auto max-w-2xl space-y-3 px-4 pt-3">
         {/* ---------------------------------------------------------------- */}
         {/* Identificacion de la persona                                      */}
         {/* ---------------------------------------------------------------- */}
-        <section className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
+        <section className="rounded-xl border border-ink-200 bg-white p-4 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">
-            Informacion medica de
+            Información médica de
           </p>
           <h1 className="mt-1 text-2xl font-bold leading-tight text-ink-900">
             {displayText(profile.fullName)}
@@ -166,7 +166,7 @@ export default async function EmergencyPage({ params }: PageProps<"/emergencia/[
           <div className="mt-4 grid grid-cols-2 gap-3">
             <div className="rounded-lg bg-ink-50 px-3 py-2.5 ring-1 ring-ink-200">
               <p className="text-xs font-medium uppercase tracking-wide text-ink-500">
-                Grupo sanguineo
+                Grupo sanguíneo
               </p>
               <p
                 className={`mt-0.5 text-2xl font-bold ${
@@ -185,7 +185,7 @@ export default async function EmergencyPage({ params }: PageProps<"/emergencia/[
                   age !== null ? "text-ink-900" : "text-ink-400"
                 }`}
               >
-                {age !== null ? `${age} anos` : NOT_REGISTERED}
+                {age !== null ? `${age} años` : NOT_REGISTERED}
               </p>
             </div>
           </div>
@@ -204,7 +204,7 @@ export default async function EmergencyPage({ params }: PageProps<"/emergencia/[
             es el dato con mayor probabilidad de cambiar una decision de
             tratamiento en la primera atencion. */}
         <section
-          className={`rounded-xl border-2 p-5 shadow-sm ${
+          className={`rounded-xl border-2 p-4 shadow-sm ${
             criticalAllergies.length > 0
               ? "border-red-400 bg-red-50"
               : "border-ink-200 bg-white"
@@ -220,7 +220,7 @@ export default async function EmergencyPage({ params }: PageProps<"/emergencia/[
             </h2>
             {criticalAllergies.length > 0 ? (
               <span className="rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-white">
-                Atencion
+                Atención
               </span>
             ) : null}
           </div>
@@ -262,7 +262,7 @@ export default async function EmergencyPage({ params }: PageProps<"/emergencia/[
                     </div>
                     {hasValue(allergy.reaction) ? (
                       <p className="mt-1 text-sm text-ink-700">
-                        Reaccion: {allergy.reaction}
+                        Reacción: {allergy.reaction}
                       </p>
                     ) : null}
                   </li>
@@ -275,15 +275,15 @@ export default async function EmergencyPage({ params }: PageProps<"/emergencia/[
         {/* ---------------------------------------------------------------- */}
         {/* Enfermedades cronicas                                             */}
         {/* ---------------------------------------------------------------- */}
-        <section className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
-          <h2 className="text-lg font-bold text-ink-900">Enfermedades cronicas</h2>
+        <section className="rounded-xl border border-ink-200 bg-white p-4 shadow-sm">
+          <h2 className="text-lg font-bold text-ink-900">Enfermedades crónicas</h2>
           {profile.chronicConditions.length === 0 ? (
             <p className="mt-2 text-base text-ink-600">
               <span className="font-semibold text-ink-800">{NOT_REGISTERED}.</span> No se
-              ha declarado ninguna enfermedad cronica en este perfil.
+              ha declarado ninguna enfermedad crónica en este perfil.
             </p>
           ) : (
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-2 space-y-1.5">
               {profile.chronicConditions.map((condition, index) => (
                 <li
                   key={`${condition.name}-${index}`}
@@ -304,15 +304,15 @@ export default async function EmergencyPage({ params }: PageProps<"/emergencia/[
         {/* ---------------------------------------------------------------- */}
         {/* Medicamentos                                                      */}
         {/* ---------------------------------------------------------------- */}
-        <section className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
+        <section className="rounded-xl border border-ink-200 bg-white p-4 shadow-sm">
           <h2 className="text-lg font-bold text-ink-900">Medicamentos actuales</h2>
           {profile.medications.length === 0 ? (
             <p className="mt-2 text-base text-ink-600">
               <span className="font-semibold text-ink-800">{NOT_REGISTERED}.</span> No se
-              ha declarado ningun medicamento en este perfil.
+              ha declarado ningún medicamento en este perfil.
             </p>
           ) : (
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-2 space-y-1.5">
               {profile.medications.map((medication, index) => (
                 <li
                   key={`${medication.name}-${index}`}
@@ -351,25 +351,61 @@ export default async function EmergencyPage({ params }: PageProps<"/emergencia/[
         {/* ---------------------------------------------------------------- */}
         {/* Contactos de emergencia                                           */}
         {/* ---------------------------------------------------------------- */}
-        <section className="rounded-xl border border-ink-200 bg-white p-5 shadow-sm">
+        <section className="rounded-xl border border-ink-200 bg-white p-4 shadow-sm">
           <h2 className="text-lg font-bold text-ink-900">Contactos de emergencia</h2>
           {profile.emergencyContacts.length === 0 ? (
             <p className="mt-2 text-base text-ink-600">
               <span className="font-semibold text-ink-800">{NOT_REGISTERED}.</span> No se
-              ha declarado ningun contacto de emergencia.
+              ha declarado ningún contacto de emergencia.
             </p>
           ) : (
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-2 space-y-1.5">
               {profile.emergencyContacts.map((contact, index) => (
                 <li
                   key={`${contact.name}-${index}`}
-                  className={`rounded-lg px-3.5 py-3 ${
+                  className={`rounded-lg px-3.5 pb-3 ${
                     contact.isPrimary
-                      ? "bg-brand-50 ring-2 ring-brand-300"
-                      : "bg-ink-50 ring-1 ring-ink-200"
+                      ? "bg-brand-50 pt-2 ring-2 ring-brand-300"
+                      : "bg-ink-50 pt-2 ring-1 ring-ink-200"
                   }`}
                 >
-                  <div className="flex flex-wrap items-center gap-2">
+                  {/* El boton va PRIMERO, no al final de la tarjeta. Medido en
+                      un movil de 390 px: con el titulo y la relacion delante,
+                      el boton caia 74 px mas abajo, y el primero de la ficha
+                      quedaba por debajo del pliegue. En una emergencia cada
+                      desplazamiento de mas es un estorbo.
+
+                      El nombre ya viaja dentro del boton ("Llamar a Ana"), asi
+                      que no se pierde informacion: lo que se mueve al boton es
+                      justo lo que hace falta para decidir a quien llamar. */}
+                  <a
+                    href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
+                    className="tabular-phone flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-3 text-lg font-bold text-white shadow-sm transition hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600"
+                  >
+                    {/* Icono de auricular: refuerza que el boton marca, sin
+                        depender solo del color. */}
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-5 w-5 shrink-0"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2L21 14.5v3A2.5 2.5 0 0 1 18.5 20 15.5 15.5 0 0 1 4 5.5 2.5 2.5 0 0 1 6.5 3Z" />
+                    </svg>
+                    <span>
+                      Llamar a {contact.name.split(" ")[0]}
+                    </span>
+                  </a>
+
+                  {/* Nombre completo, parentesco y numero, debajo y sin
+                      competir con el boton. El numero sigue a la vista por si
+                      hay que dictarlo o marcarlo desde otro telefono. */}
+                  <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                     <p className="text-base font-semibold text-ink-900">
                       {displayText(contact.name)}
                     </p>
@@ -378,36 +414,41 @@ export default async function EmergencyPage({ params }: PageProps<"/emergencia/[
                         Principal
                       </span>
                     ) : null}
+                    <p className="text-sm text-ink-600">
+                      {displayText(contact.relationship)}
+                    </p>
                   </div>
-                  <p className="mt-0.5 text-sm text-ink-600">
-                    {displayText(contact.relationship)}
-                  </p>
-                  {/* Enlace tel: para poder llamar con un toque. Es la accion
-                      mas probable de quien esta leyendo esta pantalla. */}
-                  <a
-                    href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
-                    className="tabular-phone mt-1.5 inline-flex items-center gap-1.5 text-lg font-bold text-brand-700 underline decoration-brand-300 underline-offset-2 hover:text-brand-800"
-                  >
+                  <p className="tabular-phone text-base font-medium text-ink-700">
                     {displayText(contact.phone)}
-                  </a>
+                  </p>
                 </li>
               ))}
             </ul>
           )}
         </section>
+      </main>
 
-        {/* ---------------------------------------------------------------- */}
-        {/* Aviso de alcance                                                  */}
-        {/* ---------------------------------------------------------------- */}
-        <footer className="rounded-xl border border-ink-200 bg-white p-4">
+      {/* ------------------------------------------------------------------ */}
+      {/* Aviso de alcance                                                    */}
+      {/* ------------------------------------------------------------------ */}
+      {/* Va FUERA de la lista de secciones importantes y con menos peso
+          visual, por un motivo medido: dentro del flujo, este bloque empujaba
+          los contactos de emergencia a y=853 en un movil de 844 px, es decir,
+          justo por debajo del pliegue. Lo urgente no puede competir con el
+          texto legal.
+
+          No se elimina: quien lee la ficha tiene derecho a saber que los datos
+          son declarados y pueden estar incompletos. Solo deja de estorbar. */}
+      <footer className="mx-auto max-w-2xl px-4 pb-10 pt-2">
+        <div className="rounded-xl border border-ink-200 bg-white p-4">
           <p className="text-sm text-ink-600">
-            Esta informacion fue declarada por la persona titular del perfil o por
-            quien lo registro, y puede estar incompleta o desactualizada. MedScan
+            Esta información fue declarada por la persona titular del perfil o por
+            quien lo registró, y puede estar incompleta o desactualizada. MedScan
             no diagnostica, no prescribe tratamientos y no mide signos vitales.
             Ante una emergencia real, contacta a los servicios de urgencia.
           </p>
           <p className="mt-2 text-xs text-ink-500">
-            Datos actualizados por ultima vez el{" "}
+            Datos actualizados por última vez el{" "}
             {displayDate(profile.updatedAt)}.
           </p>
           <p className="mt-3">
@@ -415,11 +456,11 @@ export default async function EmergencyPage({ params }: PageProps<"/emergencia/[
               href="/"
               className="text-xs font-medium text-brand-700 hover:underline"
             >
-              Que es MedScan
+              Qué es MedScan
             </Link>
           </p>
-        </footer>
-      </main>
+        </div>
+      </footer>
     </div>
   );
 }

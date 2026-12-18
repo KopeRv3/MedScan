@@ -33,6 +33,7 @@ export function LoginForm({ notice }: { notice?: string }) {
           type="email"
           autoComplete="username"
           required
+          defaultValue={state.values?.email ?? ""}
           aria-invalid={state.errors?.email ? true : undefined}
           aria-describedby={state.errors?.email ? "email-error" : undefined}
           className={`${inputClasses} ${state.errors?.email ? inputErrorClasses : ""}`}
@@ -63,12 +64,12 @@ export function LoginForm({ notice }: { notice?: string }) {
         disabled={isPending}
         className="w-full rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:bg-ink-300"
       >
-        {isPending ? "Verificando…" : "Iniciar sesion"}
+        {isPending ? "Verificando…" : "Iniciar sesión"}
       </button>
 
       <p className="text-center text-xs text-ink-500">
         El acceso esta reservado al personal autorizado. La consulta de
-        emergencia mediante codigo QR no requiere iniciar sesion.
+        emergencia mediante código QR no requiere iniciar sesión.
       </p>
     </form>
   );

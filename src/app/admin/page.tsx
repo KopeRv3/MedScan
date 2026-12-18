@@ -69,12 +69,12 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-ink-900">
-            Perfiles medicos
+            Perfiles médicos
           </h1>
           <p className="mt-1 text-sm text-ink-600">
             {session.role === "ADMIN"
               ? "Como administrador, ves los perfiles de todos los usuarios."
-              : "Ves unicamente los perfiles que has creado."}
+              : "Ves únicamente los perfiles que has creado."}
           </p>
         </div>
         <Link
@@ -86,7 +86,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       </div>
 
       {justDeleted ? (
-        <Alert tone="success">El perfil se elimino correctamente.</Alert>
+        <Alert tone="success">El perfil se eliminó correctamente.</Alert>
       ) : null}
 
       {/* Busqueda. Es un formulario GET: el termino queda en la URL, lo que
@@ -101,7 +101,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
             name="q"
             type="search"
             defaultValue={query}
-            placeholder="Buscar por nombre o codigo interno (ej. MED-4F2A9C)"
+            placeholder="Buscar por nombre o código interno (ej. MED-4F2A9C)"
             className="block w-full rounded-lg border border-ink-300 bg-white px-3 py-2 text-sm text-ink-900 shadow-sm placeholder:text-ink-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
           />
         </div>
@@ -125,11 +125,11 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         <Card>
           <CardBody className="py-10">
             <EmptyState
-              title={query ? "Ningun perfil coincide con la busqueda" : "Todavia no hay perfiles"}
+              title={query ? "Ningún perfil coincide con la búsqueda" : "Todavía no hay perfiles"}
               description={
                 query
-                  ? `No se encontro ningun perfil para «${query}». Prueba con otro nombre o con el codigo interno.`
-                  : "Crea el primer perfil medico para generar su codigo QR."
+                  ? `No se encontró ningún perfil para «${query}». Prueba con otro nombre o con el código interno.`
+                  : "Crea el primer perfil médico para generar su código QR."
               }
               action={
                 query ? (
@@ -181,7 +181,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
 
                       <dl className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm text-ink-600">
                         <div className="flex gap-1.5">
-                          <dt className="font-medium text-ink-500">Codigo:</dt>
+                          <dt className="font-medium text-ink-500">Código:</dt>
                           <dd className="font-mono text-xs tracking-wide text-ink-800">
                             {profile.internalCode}
                           </dd>

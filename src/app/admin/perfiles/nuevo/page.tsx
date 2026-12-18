@@ -21,7 +21,7 @@ export default async function NewProfilePage() {
   return (
     <div className="space-y-6">
       <div>
-        <nav className="text-sm text-ink-500" aria-label="Ruta de navegacion">
+        <nav className="text-sm text-ink-500" aria-label="Ruta de navegación">
           <Link href="/admin" className="hover:text-brand-700 hover:underline">
             Perfiles
           </Link>
@@ -31,10 +31,10 @@ export default async function NewProfilePage() {
           <span className="text-ink-700">Nuevo perfil</span>
         </nav>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-ink-900">
-          Nuevo perfil medico
+          Nuevo perfil médico
         </h1>
         <p className="mt-1 max-w-3xl text-sm text-ink-600">
-          Registra la informacion que quieras que aparezca en la vista de
+          Registra la información que quieras que aparezca en la vista de
           emergencia. Todos los campos salvo el nombre son opcionales: lo que
           dejes sin rellenar se mostrara como «No registrado», que es distinto de
           afirmar que la persona no tiene esa condicion.

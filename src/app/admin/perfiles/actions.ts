@@ -65,13 +65,13 @@ export async function createProfileAction(
 
   const payload = readPayload(formData);
   if (payload === null) {
-    return { message: "No se recibieron datos del formulario. Recarga la pagina e intentalo de nuevo." };
+    return { message: "No se recibieron datos del formulario. Recarga la página e inténtalo de nuevo." };
   }
 
   const parsed = profileFormSchema.safeParse(payload);
   if (!parsed.success) {
     return {
-      message: "Revisa los campos marcados: hay informacion incompleta o con formato incorrecto.",
+      message: "Revisa los campos marcados: hay información incompleta o con formato incorrecto.",
       errors: fieldErrors(parsed.error),
     };
   }
@@ -103,7 +103,7 @@ export async function createProfileAction(
     newProfileId = profile.id;
   } catch (error) {
     console.error("[MedScan] Error al crear el perfil:", error);
-    return { message: "No se pudo guardar el perfil. Intentalo de nuevo en unos momentos." };
+    return { message: "No se pudo guardar el perfil. Inténtalo de nuevo en unos momentos." };
   }
 
   revalidatePath("/admin");
@@ -128,18 +128,18 @@ export async function updateProfileAction(
   // Verifica sesion y propiedad. Si no esta autorizado, `authorized` es false.
   const { session, authorized } = await requireProfileAccess(profileId);
   if (!authorized) {
-    return { message: "No tienes autorizacion para modificar este perfil." };
+    return { message: "No tienes autorización para modificar este perfil." };
   }
 
   const payload = readPayload(formData);
   if (payload === null) {
-    return { message: "No se recibieron datos del formulario. Recarga la pagina e intentalo de nuevo." };
+    return { message: "No se recibieron datos del formulario. Recarga la página e inténtalo de nuevo." };
   }
 
   const parsed = profileFormSchema.safeParse(payload);
   if (!parsed.success) {
     return {
-      message: "Revisa los campos marcados: hay informacion incompleta o con formato incorrecto.",
+      message: "Revisa los campos marcados: hay información incompleta o con formato incorrecto.",
       errors: fieldErrors(parsed.error),
     };
   }
@@ -201,10 +201,10 @@ export async function updateProfileAction(
     });
   } catch (error) {
     if (error instanceof Error && error.message === "SIN_AUTORIZACION") {
-      return { message: "No tienes autorizacion para modificar este perfil." };
+      return { message: "No tienes autorización para modificar este perfil." };
     }
     console.error("[MedScan] Error al actualizar el perfil:", error);
-    return { message: "No se pudieron guardar los cambios. Intentalo de nuevo en unos momentos." };
+    return { message: "No se pudieron guardar los cambios. Inténtalo de nuevo en unos momentos." };
   }
 
   // Se revalida tambien la vista de emergencia: si alguien la tiene abierta en

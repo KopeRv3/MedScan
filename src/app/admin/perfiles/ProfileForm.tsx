@@ -287,12 +287,12 @@ export function ProfileForm({
       ) : null}
 
       {/* ---------------------------------------------------------------- */}
-      {/* Datos de identificacion                                          */}
+      {/* Datos de identificación                                          */}
       {/* ---------------------------------------------------------------- */}
       <Card>
         <CardHeader
-          title="Datos de identificacion"
-          description="El nombre es obligatorio: sin el, nadie puede confirmar a quien pertenece la informacion mostrada."
+          title="Datos de identificación"
+          description="El nombre es obligatorio: sin él, nadie puede confirmar a quién pertenece la información mostrada."
         />
         <CardBody className="space-y-5">
           <Field
@@ -331,9 +331,9 @@ export function ProfileForm({
             </Field>
 
             <Field
-              label="Grupo sanguineo"
+              label="Grupo sanguíneo"
               htmlFor={id("bloodType")}
-              hint="Dejalo sin seleccionar si no esta confirmado. No se asume ningun valor."
+              hint="Déjalo sin seleccionar si no está confirmado. No se asume ningún valor."
               error={errors.bloodType}
             >
               <select
@@ -354,9 +354,9 @@ export function ProfileForm({
           </div>
 
           <Field
-            label="Observaciones medicas relevantes"
+            label="Observaciones médicas relevantes"
             htmlFor={id("emergencyNotes")}
-            hint="Informacion que conviene conocer en una urgencia: implantes, cirugias previas, condiciones especiales."
+            hint="Información que conviene conocer en una urgencia: implantes, cirugías previas, condiciones especiales."
             error={errors.emergencyNotes}
           >
             <textarea
@@ -373,11 +373,11 @@ export function ProfileForm({
       </Card>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Enfermedades cronicas                                            */}
+      {/* Enfermedades crónicas                                            */}
       {/* ---------------------------------------------------------------- */}
       <Card>
         <CardHeader
-          title="Enfermedades cronicas"
+          title="Enfermedades crónicas"
           description="Condiciones diagnosticadas de largo plazo."
           action={
             <AddRowButton onClick={() => setConditions((rows) => [...rows, emptyCondition()])}>
@@ -389,7 +389,7 @@ export function ProfileForm({
           {conditions.length === 0 ? (
             <EmptyState
               title="Sin enfermedades registradas"
-              description="Si no agregas ninguna, la vista de emergencia mostrara «No registrado». No se asume que la persona no tenga ninguna."
+              description="Si no agregas ninguna, la vista de emergencia mostrará «No registrado». No se asume que la persona no tenga ninguna."
             />
           ) : (
             conditions.map((row, index) => (
@@ -458,7 +458,7 @@ export function ProfileForm({
       <Card>
         <CardHeader
           title="Medicamentos actuales"
-          description="La dosis es obligatoria: un medicamento sin dosis es informacion incompleta y potencialmente peligrosa."
+          description="La dosis es obligatoria: un medicamento sin dosis es información incompleta y potencialmente peligrosa."
           action={
             <AddRowButton onClick={() => setMedications((rows) => [...rows, emptyMedication()])}>
               Agregar medicamento
@@ -469,7 +469,7 @@ export function ProfileForm({
           {medications.length === 0 ? (
             <EmptyState
               title="Sin medicamentos registrados"
-              description="Si no agregas ninguno, la vista de emergencia mostrara «No registrado»."
+              description="Si no agregas ninguno, la vista de emergencia mostrará «No registrado»."
             />
           ) : (
             medications.map((row, index) => (
@@ -590,7 +590,7 @@ export function ProfileForm({
           {allergies.length === 0 ? (
             <EmptyState
               title="Sin alergias registradas"
-              description="Importante: dejar esta lista vacia NO significa que la persona no tenga alergias, solo que no se han declarado."
+              description="Importante: dejar esta lista vacía NO significa que la persona no tenga alergias, solo que no se han declarado."
             />
           ) : (
             allergies.map((row, index) => (
@@ -644,7 +644,7 @@ export function ProfileForm({
                     </select>
                   </Field>
                   <Field
-                    label="Reaccion"
+                    label="Reacción"
                     htmlFor={id(`alg-rea-${row.key}`)}
                     error={errors[`allergies.${index}.reaction`]}
                   >
@@ -682,7 +682,7 @@ export function ProfileForm({
       <Card>
         <CardHeader
           title="Contactos de emergencia"
-          description="A quien llamar. Marca uno como principal para que aparezca primero."
+          description="A quién llamar. Marca uno como principal para que aparezca primero."
           action={
             <AddRowButton onClick={() => setContacts((rows) => [...rows, emptyContact()])}>
               Agregar contacto
@@ -693,7 +693,7 @@ export function ProfileForm({
           {contacts.length === 0 ? (
             <EmptyState
               title="Sin contactos registrados"
-              description="La vista de emergencia indicara que no hay ningun contacto declarado."
+              description="La vista de emergencia indicará que no hay ningún contacto declarado."
             />
           ) : (
             contacts.map((row, index) => (
@@ -722,7 +722,7 @@ export function ProfileForm({
                     />
                   </Field>
                   <Field
-                    label="Relacion"
+                    label="Relación"
                     htmlFor={id(`con-rel-${row.key}`)}
                     required
                     error={errors[`emergencyContacts.${index}.relationship`]}
@@ -745,10 +745,10 @@ export function ProfileForm({
                     />
                   </Field>
                   <Field
-                    label="Telefono"
+                    label="Teléfono"
                     htmlFor={id(`con-tel-${row.key}`)}
                     required
-                    hint="Incluye el prefijo del pais si aplica."
+                    hint="Incluye el prefijo del país si aplica."
                     error={errors[`emergencyContacts.${index}.phone`]}
                   >
                     <input
@@ -807,7 +807,7 @@ export function ProfileForm({
                 Permitir la consulta publica de este perfil
               </span>
               <span className="mt-0.5 block text-sm text-ink-600">
-                Si se desactiva, el codigo QR dejara de mostrar informacion. Los
+                Si se desactiva, el código QR dejará de mostrar información. Los
                 datos se conservan y puedes volver a activarlo cuando quieras.
               </span>
             </span>
@@ -827,7 +827,7 @@ export function ProfileForm({
           {isPending
             ? "Guardando…"
             : mode === "crear"
-              ? "Crear perfil medico"
+              ? "Crear perfil médico"
               : "Guardar cambios"}
         </button>
       </div>

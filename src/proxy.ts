@@ -21,8 +21,9 @@ export async function proxy(request: NextRequest) {
   const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
   const session = await verifySessionToken(token);
 
-  // Un usuario ya autenticado que visita /login no necesita el formulario.
-  if (pathname === "/login") {
+  // Un usuario ya autenticado no necesita el formulario de acceso ni el de
+  // registro: en ambos casos se le lleva a la administracion.
+  if (pathname === "/login" || pathname === "/registro") {
     if (session) {
       return NextResponse.redirect(new URL("/admin", request.url));
     }
@@ -40,8 +41,11 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // Solo se protege el area administrativa. Las rutas publicas
-  // (/emergencia/*, /, /login) quedan fuera del middleware a proposito: la
-  // vista de emergencia debe responder sin sesion y con la menor latencia
-  // posible, y no conviene que pase por ninguna capa de autenticacion.
-  matcher: ["/admin/:path*", "/login"],
+  // (/emergencia/*, /, /login, /registro) quedan fuera del middleware a
+  // proposito: la vista de emergencia debe responder sin sesion y con la menor
+  // latencia posible, y no conviene que pase por ninguna capa de autenticacion.
+  //
+  // /login y /registro si figuran aqui, pero solo para lo contrario: desviar a
+  // /admin a quien ya tiene sesion, sin llegar a renderizarles el formulario.
+  matcher: ["/admin/:path*", "/login", "/registro"],
 };

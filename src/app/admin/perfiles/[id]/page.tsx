@@ -61,7 +61,7 @@ export default async function ProfileDetailPage({
       {/* Encabezado                                                          */}
       {/* ------------------------------------------------------------------ */}
       <div>
-        <nav className="text-sm text-ink-500" aria-label="Ruta de navegacion">
+        <nav className="text-sm text-ink-500" aria-label="Ruta de navegación">
           <Link href="/admin" className="hover:text-brand-700 hover:underline">
             Perfiles
           </Link>
@@ -101,7 +101,7 @@ export default async function ProfileDetailPage({
 
       {justCreated ? (
         <Alert tone="success" title="Perfil creado correctamente">
-          El codigo QR ya esta disponible. Descargalo e imprimelo para la pulsera.
+          El código QR ya esta disponible. Descargalo e imprimelo para la pulsera.
         </Alert>
       ) : null}
 
@@ -110,7 +110,7 @@ export default async function ProfileDetailPage({
       {/* ------------------------------------------------------------------ */}
       {emergencyUrl.includes("localhost") ? (
         <Alert tone="info" title="El enlace apunta a localhost">
-          Un telefono no podra abrir este enlace mientras <code>APP_BASE_URL</code>{" "}
+          Un teléfono no podra abrir este enlace mientras <code>APP_BASE_URL</code>{" "}
           sea <code>localhost</code>. Para probar el QR desde un celular en la
           misma red WiFi, cambia esa variable en <code>.env</code> por la IP de
           tu computadora (por ejemplo <code>http://192.168.1.50:3000</code>) y
@@ -124,7 +124,7 @@ export default async function ProfileDetailPage({
       <Card>
         <CardHeader
           title="Codigo QR"
-          description="Generado dentro de la aplicacion. Contiene unicamente el enlace de emergencia."
+          description="Generado dentro de la aplicacion. Contiene únicamente el enlace de emergencia."
         />
         <CardBody>
           <QrPanel
@@ -142,7 +142,7 @@ export default async function ProfileDetailPage({
       {/* ------------------------------------------------------------------ */}
       <div>
         <h2 className="mb-4 text-lg font-semibold text-ink-900">
-          Informacion medica
+          Informacion médica
         </h2>
         <ProfileForm
           mode="editar"

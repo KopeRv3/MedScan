@@ -41,8 +41,8 @@ export function DangerZone({
           </p>
           <p className="mt-0.5 text-sm text-ink-600">
             {isActive
-              ? "El QR dejara de mostrar informacion. Los datos se conservan intactos."
-              : "El QR volvera a mostrar la informacion guardada."}
+              ? "El QR dejara de mostrar información. Los datos se conservan intactos."
+              : "El QR volvera a mostrar la información guardada."}
           </p>
         </div>
         <form action={toggleProfileActiveAction}>
@@ -79,7 +79,7 @@ export function DangerZone({
         {confirmingRevoke ? (
           <div className="shrink-0 space-y-2">
             <p className="max-w-xs text-xs font-medium text-amber-900">
-              El codigo QR de la pulsera «{internalCode}» dejara de funcionar
+              El código QR de la pulsera «{internalCode}» dejara de funcionar
               permanentemente. Habra que imprimir uno nuevo.
             </p>
             <div className="flex gap-2">
@@ -121,7 +121,7 @@ export function DangerZone({
         <div className="min-w-0">
           <p className="text-sm font-medium text-ink-800">Eliminar el perfil</p>
           <p className="mt-0.5 text-sm text-ink-600">
-            Borra el perfil y toda su informacion medica de forma permanente.
+            Borra el perfil y toda su información médica de forma permanente.
             Esta accion no se puede deshacer.
           </p>
         </div>

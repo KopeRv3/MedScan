@@ -1,25 +1,31 @@
-// MedScan - Logotipo textual
+// MedScan - Logotipo
 //
-// El enunciado pide un logotipo textual, no una imagen. Se construye con SVG
-// en linea para que herede el color del contexto, se vea nitido en cualquier
-// pantalla y no requiera una peticion de red adicional.
+// La marca es la imagen original del proyecto: una pulsera medica con una cruz
+// y ondas de escaneo sobre fondo azul. Se usa el mismo archivo en toda la
+// aplicacion para que no haya dos versiones del logotipo conviviendo.
+//
+// El archivo vive en `public/medscan-logo.png` y lo genera
+// `scripts/generate-icons.mjs` a partir del original, en el mismo paso que crea
+// los iconos del telefono. Asi la marca del icono y la de la pagina no pueden
+// separarse.
+
+import Image from "next/image";
 
 export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      fill="none"
-      className={className}
+    <Image
+      src="/medscan-logo.png"
+      alt=""
+      width={96}
+      height={96}
+      // Decorativo: el nombre "MedScan" va justo al lado en texto, asi que
+      // describir la imagen otra vez solo estorbaria a un lector de pantalla.
       aria-hidden="true"
-      focusable="false"
-    >
-      <rect width="32" height="32" rx="8" fill="currentColor" />
-      {/* Cruz medica */}
-      <path
-        d="M14 7h4v7h7v4h-7v7h-4v-7H7v-4h7V7Z"
-        fill="#ffffff"
-      />
-    </svg>
+      // El logotipo aparece en la cabecera de todas las pantallas: conviene que
+      // este en la primera carga y no provoque un salto de maquetacion.
+      priority
+      className={`${className} rounded-lg object-cover`}
+    />
   );
 }
 
@@ -41,19 +47,19 @@ export function Logo({
   const markSize = {
     sm: "h-7 w-7",
     md: "h-8 w-8",
-    lg: "h-10 w-10",
+    lg: "h-11 w-11",
   }[size];
 
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <LogoMark className={`${markSize} text-brand-600`} />
+      <LogoMark className={markSize} />
       <span className="flex flex-col leading-none">
         <span className={`${textSize} font-semibold tracking-tight text-ink-900`}>
           Med<span className="text-brand-600">Scan</span>
         </span>
         {showTagline ? (
           <span className="mt-0.5 text-[11px] font-medium uppercase tracking-[0.14em] text-ink-500">
-            Identificacion medica
+            Identificación médica
           </span>
         ) : null}
       </span>

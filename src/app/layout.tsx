@@ -18,8 +18,21 @@ export const metadata: Metadata = {
     template: "%s · MedScan",
   },
   description:
-    "MedScan: identificacion medica mediante codigos QR. Registro, administracion y consulta de informacion medica de emergencia.",
+    "MedScan: identificación médica mediante códigos QR. Registro, administración y consulta de información médica de emergencia.",
   applicationName: "MedScan",
+  // El icono de la pantalla de inicio en iOS y el favicon NO se declaran aqui:
+  // Next.js los detecta por convencion de archivo y emite las etiquetas <link>
+  // el solo. Los archivos son src/app/apple-icon.png, src/app/icon.png y
+  // src/app/favicon.ico, y los genera scripts/generate-icons.mjs.
+  //
+  // `apple-mobile-web-app-capable` hace que iOS abra la pagina a pantalla
+  // completa al anclarla, sin la barra de Safari. Es lo que se espera de una
+  // app medica a la que se llega escaneando un QR.
+  appleWebApp: {
+    capable: true,
+    title: "MedScan",
+    statusBarStyle: "default",
+  },
   // La aplicacion no debe aparecer en buscadores: sus URL de emergencia llevan
   // un token que, si se indexara, quedaria publicado de forma permanente en
   // resultados de busqueda y en cache de terceros.
@@ -36,7 +49,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1a6fd4",
+  // Color medido del fondo del logotipo (#306f93), no un valor inventado: la
+  // barra del navegador en el telefono queda del mismo azul que el icono.
+  themeColor: "#306f93",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

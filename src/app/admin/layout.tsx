@@ -60,7 +60,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
                 type="submit"
                 className="rounded-lg border border-ink-300 bg-white px-3 py-2 text-sm font-medium text-ink-700 transition hover:bg-ink-50 hover:text-ink-900"
               >
-                Cerrar sesion
+                Cerrar sesión
               </button>
             </form>
           </div>
@@ -72,7 +72,7 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
       <footer className="no-print border-t border-ink-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
           <p className="text-xs text-ink-500">
-            MedScan registra y muestra informacion medica declarada por la persona
+            MedScan registra y muestra información médica declarada por la persona
             o por quien la registra. No diagnostica, no prescribe tratamientos y
             no mide signos vitales. Ante una emergencia real, llama a los
             servicios de urgencia.

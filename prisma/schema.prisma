@@ -149,7 +149,8 @@ model EmergencyAccessLog {
   profileId String
   profile   Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
 
-  /// "PERMITIDO" | "DENEGADO_INACTIVO" | "DENEGADO_REVOCADO"
+  /// "PERMITIDO" | "DENEGADO_INACTIVO" | "DENEGADO_REVOCADO" | "DENEGADO_LIMITE"
+  /// Los valores validos estan en ACCESS_RESULTS (src/lib/audit.ts).
   result String
   /// Hash de la IP y del user-agent. Se guarda hasheado para minimizar datos
   /// personales del visitante, que no ha dado su consentimiento.

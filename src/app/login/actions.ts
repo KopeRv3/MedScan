@@ -19,6 +19,12 @@ import { fieldErrors, loginSchema } from "@/lib/validation";
 export type LoginState = {
   errors?: Record<string, string>;
   message?: string;
+  /// Correo enviado, para devolverlo al formulario tras un rechazo.
+  ///
+  /// React resetea los campos no controlados al terminar una accion de
+  /// formulario. Sin esto, quien se equivoque en la contrasena tiene que volver
+  /// a teclear tambien su correo. La contrasena no se devuelve nunca.
+  values?: { email?: string };
 };
 
 /// Inicia sesion.
@@ -35,8 +41,11 @@ export async function loginAction(
     password: formData.get("password"),
   });
 
+  const rawEmail = formData.get("email");
+  const sentEmail = typeof rawEmail === "string" ? rawEmail : "";
+
   if (!parsed.success) {
-    return { errors: fieldErrors(parsed.error) };
+    return { errors: fieldErrors(parsed.error), values: { email: sentEmail } };
   }
 
   const { email, password } = parsed.data;
@@ -57,13 +66,15 @@ export async function loginAction(
   if (!user || !passwordMatches) {
     return {
       message:
-        "No pudimos iniciar sesion. Verifica tu correo y tu contrasena, e intentalo de nuevo.",
+        "No pudimos iniciar sesión. Verifica tu correo y tu contraseña, e inténtalo de nuevo.",
+      values: { email: sentEmail },
     };
   }
 
   if (!user.isActive) {
     return {
       message: "Esta cuenta esta desactivada. Contacta a un administrador del sistema.",
+      values: { email: sentEmail },
     };
   }
 
@@ -82,5 +93,7 @@ export async function loginAction(
 export async function logoutAction(): Promise<void> {
   const cookieStore = await cookies();
   cookieStore.delete(SESSION_COOKIE_NAME);
+  // El valor de `motivo` viaja en la URL y debe coincidir EXACTAMENTE con la
+  // clave de NOTICES en page.tsx. Es un identificador, no texto: sin tilde.
   redirect("/login?motivo=sesion-cerrada");
 }

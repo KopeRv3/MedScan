@@ -24,7 +24,7 @@ export async function GET(
   const session = await getCurrentSession();
   if (!session) {
     return NextResponse.json(
-      { error: "Necesitas iniciar sesion para descargar el codigo QR." },
+      { error: "Necesitas iniciar sesión para descargar el código QR." },
       { status: 401 },
     );
   }
@@ -48,7 +48,7 @@ export async function GET(
   const formato = request.nextUrl.searchParams.get("formato") ?? "png";
   if (formato !== "png" && formato !== "svg") {
     return NextResponse.json(
-      { error: "Formato no valido. Usa «png» o «svg»." },
+      { error: "Formato no válido. Usa «png» o «svg»." },
       { status: 400 },
     );
   }
@@ -86,9 +86,9 @@ export async function GET(
       },
     });
   } catch (error) {
-    console.error("[MedScan] Error al generar el codigo QR:", error);
+    console.error("[MedScan] Error al generar el código QR:", error);
     return NextResponse.json(
-      { error: "No se pudo generar el codigo QR. Intentalo de nuevo." },
+      { error: "No se pudo generar el código QR. Intentalo de nuevo." },
       { status: 500 },
     );
   }

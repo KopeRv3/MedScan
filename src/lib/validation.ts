@@ -99,22 +99,22 @@ export const allergySchema = z.object({
 /// No se impone un formato nacional concreto porque el sistema no esta atado a
 /// un pais.
 export const phoneSchema = z
-  .string({ error: "El telefono es obligatorio." })
+  .string({ error: "El teléfono es obligatorio." })
   .trim()
-  .min(1, "El telefono es obligatorio.")
-  .max(30, "El telefono no puede superar 30 caracteres.")
+  .min(1, "El teléfono es obligatorio.")
+  .max(30, "El teléfono no puede superar 30 caracteres.")
   .refine(
     (value) => (value.match(/\d/g) ?? []).length >= 7,
-    "El telefono debe contener al menos 7 digitos.",
+    "El teléfono debe contener al menos 7 dígitos.",
   )
   .refine(
     (value) => /^[+]?[\d\s().-]+$/.test(value),
-    "El telefono solo puede contener numeros, espacios, parentesis, guiones y el prefijo +.",
+    "El teléfono solo puede contener números, espacios, paréntesis, guiones y el prefijo +.",
   );
 
 export const emergencyContactSchema = z.object({
   name: requiredText("El nombre del contacto"),
-  relationship: requiredText("La relacion con la persona", 60),
+  relationship: requiredText("La relación con la persona", 60),
   phone: phoneSchema,
   isPrimary: z.boolean().default(false),
 });
@@ -137,7 +137,7 @@ export const birthDateSchema = z
     // Rechaza fechas que el constructor "corrige" en silencio, como el 30 de
     // febrero, que JavaScript convertiria al 2 de marzo.
     return parsed.toISOString().slice(0, 10) === value;
-  }, "La fecha de nacimiento no es una fecha valida.")
+  }, "La fecha de nacimiento no es una fecha válida.")
   .refine((value) => {
     if (value === null) return true;
     return new Date(`${value}T00:00:00Z`) <= new Date();
@@ -186,22 +186,58 @@ export const loginSchema = z.object({
     .toLowerCase()
     .min(1, "El correo es obligatorio.")
     .max(200, "El correo es demasiado largo.")
-    .regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "El correo no tiene un formato valido."),
+    .regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "El correo no tiene un formato válido."),
   password: z
-    .string({ error: "La contrasena es obligatoria." })
-    .min(1, "La contrasena es obligatoria.")
-    .max(200, "La contrasena es demasiado larga."),
+    .string({ error: "La contraseña es obligatoria." })
+    .min(1, "La contraseña es obligatoria.")
+    .max(200, "La contraseña es demasiado larga."),
 });
+
+/// Alta de una cuenta desde el registro publico.
+///
+/// La contrasena se pide dos veces para evitar el error de tecleo: sin
+/// recuperacion de contrasena, quien se equivoque al escribirla no puede entrar
+/// nunca, y ni siquiera sabra por que.
+///
+/// Se exige longitud minima, pero NO reglas de composicion (mayusculas,
+/// simbolos, numeros). Esas empujan a la gente a patrones predecibles del tipo
+/// "Primera1!" y a apuntarlas en un papel. La longitud es lo que de verdad
+/// encarece un ataque por diccionario.
+///
+/// El rol no se acepta desde el formulario: lo fija la Server Action a OPERATOR.
+/// Aceptarlo aqui seria permitir que cualquiera se declare administrador.
+export const registerSchema = z
+  .object({
+    name: requiredText("El nombre", 120),
+    email: z
+      .string({ error: "El correo es obligatorio." })
+      .trim()
+      .toLowerCase()
+      .min(1, "El correo es obligatorio.")
+      .max(200, "El correo es demasiado largo.")
+      .regex(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "El correo no tiene un formato válido."),
+    password: z
+      .string({ error: "La contraseña es obligatoria." })
+      .min(10, "La contraseña debe tener al menos 10 caracteres.")
+      .max(200, "La contraseña es demasiado larga."),
+    passwordConfirmation: z
+      .string({ error: "Repite la contraseña." })
+      .min(1, "Repite la contraseña."),
+  })
+  .refine((data) => data.password === data.passwordConfirmation, {
+    message: "Las contraseñas no coinciden.",
+    path: ["passwordConfirmation"],
+  });
 
 /// Politica de contrasenas para cuentas nuevas. Se aplica al crear usuarios,
 /// no al iniciar sesion: una contrasena ya existente debe poder usarse aunque
 /// no cumpla la politica actual.
 export const passwordPolicy = z
   .string()
-  .min(10, "La contrasena debe tener al menos 10 caracteres.")
-  .max(200, "La contrasena es demasiado larga.")
-  .refine((value) => /[a-zA-Z]/.test(value), "La contrasena debe incluir al menos una letra.")
-  .refine((value) => /\d/.test(value), "La contrasena debe incluir al menos un numero.");
+  .min(10, "La contraseña debe tener al menos 10 caracteres.")
+  .max(200, "La contraseña es demasiado larga.")
+  .refine((value) => /[a-zA-Z]/.test(value), "La contraseña debe incluir al menos una letra.")
+  .refine((value) => /\d/.test(value), "La contraseña debe incluir al menos un número.");
 
 /// Convierte los errores de Zod en un mapa campo -> primer mensaje, apto para
 /// mostrarlos junto a cada campo del formulario.

@@ -5,13 +5,16 @@ import { Card, CardBody } from "@/components/ui";
 import { LoginForm } from "./LoginForm";
 
 export const metadata: Metadata = {
-  title: "Iniciar sesion",
+  title: "Iniciar sesión",
 };
 
+// Las claves llegan por la URL (?motivo=...). NO llevan tilde a proposito: son
+// identificadores, no texto para leer. Ponerles tilde romperia el aviso, porque
+// proxy.ts y la accion de cierre construyen la URL con el valor sin tilde.
 const NOTICES: Record<string, string> = {
-  "sesion-requerida": "Necesitas iniciar sesion para acceder a la administracion.",
+  "sesion-requerida": "Necesitas iniciar sesión para acceder a la administración.",
   "cuenta-inactiva": "Tu cuenta fue desactivada. Contacta a un administrador.",
-  "sesion-cerrada": "Tu sesion se cerro correctamente.",
+  "sesion-cerrada": "Tu sesión se cerró correctamente.",
 };
 
 /// Ruta bloqueante: lee el parametro `motivo` de la URL para mostrar el aviso
@@ -32,7 +35,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
             Acceso administrativo
           </h1>
           <p className="mt-2 text-sm text-ink-600">
-            Administra perfiles medicos y sus codigos QR.
+            Administra perfiles médicos y sus códigos QR.
           </p>
         </div>
 

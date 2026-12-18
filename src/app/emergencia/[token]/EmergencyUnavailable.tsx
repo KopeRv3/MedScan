@@ -49,29 +49,29 @@ export function EmergencyUnavailable() {
           </div>
 
           <h1 className="mt-4 text-xl font-bold text-ink-900">
-            Este enlace de emergencia no esta disponible
+            Este enlace de emergencia no está disponible
           </h1>
 
           <p className="mt-3 text-base text-ink-600">
-            El codigo QR escaneado no corresponde a un perfil activo en este
+            El código QR escaneado no corresponde a un perfil activo en este
             momento. Puede que el enlace se haya desactivado, que la pulsera se
-            haya reemplazado o que el codigo no sea valido.
+            haya reemplazado o que el código no sea válido.
           </p>
 
           <div className="mt-5 rounded-lg border border-red-200 bg-red-50 p-4 text-left">
             <p className="text-sm font-semibold text-red-900">
-              Si estas atendiendo una emergencia real
+              Si estás atendiendo una emergencia real
             </p>
             <p className="mt-1 text-sm text-red-900">
-              No dispongas de esta pagina. Contacta de inmediato a los servicios
-              de urgencia de tu localidad e identifica a la persona por otros
-              medios: la pulsera, su documentacion o quienes la acompanan.
+              No te bases únicamente en esta página. Contacta de inmediato a los
+              servicios de urgencia de tu localidad e identifica a la persona por
+              otros medios: la pulsera, su documentación o quienes la acompañan.
             </p>
           </div>
 
           <p className="mt-5 text-sm text-ink-500">
-            Si eres el titular del perfil y esperabas ver tu informacion, revisa
-            que el enlace siga habilitado desde la administracion de MedScan.
+            Si eres el titular del perfil y esperabas ver tu información, revisa
+            que el enlace siga habilitado desde la administración de MedScan.
           </p>
         </div>
       </main>
