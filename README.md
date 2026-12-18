@@ -3,7 +3,7 @@
     <img src="assets/medscan-logo.png" alt="MedScan: abrir la aplicación" width="240" height="240" />
   </a>
 </p>
-
+Presiona el Logo para poder ingresar a la pagina de MedScan
 # MedScan
 
 Aplicación web de identificación médica mediante códigos QR. Una pulsera física
