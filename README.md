@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://medscan-azure.vercel.app/" title="Abrir MedScan">
+    <img src="assets/medscan-logo.png" alt="MedScan: abrir la aplicación" width="240" height="240" />
+  </a>
+</p>
+
 # MedScan
 
 Aplicación web de identificación médica mediante códigos QR. Una pulsera física
@@ -540,15 +546,13 @@ El esquema no usa `enum`, precisamente para que este cambio sea trivial.
 
 ### Despliegue en Vercel
 
-El proyecto ya está vinculado a Vercel (`vercel link`), pero **el despliegue está
-detenido a la espera de dos pasos que requieren una cuenta**:
+El proyecto está desplegado en <https://medscan-azure.vercel.app/> y vinculado a
+Vercel (`vercel link`). Para reproducir el despliegue desde cero, estos son los
+pasos que requieren una cuenta:
 
-1. **Aceptar los términos de Neon** en el navegador. El CLI no puede hacerlo por
-   ti:
-
-   <https://vercel.com/denzel-guti/~/integrations/accept-terms/neon>
-
-   Después, volver a ejecutar:
+1. **Aceptar los términos de Neon** en el navegador: abre la integración de Neon
+   desde el panel de Vercel y acepta sus términos. El CLI no puede hacerlo por
+   ti. Después, volver a ejecutar:
 
    ```powershell
    vercel integration add neon --name medscan-db
